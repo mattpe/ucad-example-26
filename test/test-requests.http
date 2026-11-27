@@ -79,8 +79,8 @@ POST {{apiUrl}}/auth/login
 content-type: application/json
 
 {
-  "username": "JaneSmith",
-  "password": "to-be-hashed-pw2"
+  "username": "masa1",
+  "password": "salakala"
 }
 
 ### Get user info
@@ -92,7 +92,7 @@ POST {{apiUrl}}/users
 content-type: application/json
 
 {
-  "username": "vfadfdaösklj",
-  "password": "saladsakal",
-  "email": "aa@x.xi"
+  "username": "masa1",
+  "password": "salakala",
+  "email": "masa1@x.xi"
 }

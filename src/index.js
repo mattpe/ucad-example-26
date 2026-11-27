@@ -3,7 +3,7 @@ import cors from 'cors';
 import mediaRouter from './routes/media-router.js';
 import userRouter from './routes/user-router.js';
 import {logRequest} from './middlewares/logger.js';
-import authRouter from './routes/auth.router.js';
+import authRouter from './routes/auth-router.js';
 import {errorHandler, notFoundHandler} from './middlewares/error-handlers.js';
 
 const hostname = '127.0.0.1';
@@ -18,7 +18,7 @@ app.use(logRequest);
 
 app.use(express.json());
 
-// enable all cors permissions for all routes for clients everywhere in the internet
+// enable all cors request for all routes for clients everywhere in the internet
 app.use(cors());
 
 // public-kansion kaikki sisältö tarjoillaan palvelimen juuri-urlissa

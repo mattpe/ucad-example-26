@@ -1,4 +1,5 @@
 import jwt from 'jsonwebtoken';
+import bcrypt from 'bcryptjs';
 import {selectUserByUsername} from '../models/user-model.js';
 import 'dotenv/config';
 
@@ -6,7 +7,9 @@ const postLogin = async (req, res) => {
   console.log('postLogin', req.body);
   const user = await selectUserByUsername(req.body.username);
   //console.log('user found?', user);
-  if (user && user.password === req.body.password) {
+  // if user found in db, compare input password to password hash in database
+  const loginOk = user && await bcrypt.compare(req.body.password, user.password);
+  if (loginOk) {
     delete user.password;
     const token = jwt.sign(user, process.env.JWT_SECRET, {
       expiresIn: process.env.JWT_EXPIRES_IN,
