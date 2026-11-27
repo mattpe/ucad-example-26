@@ -1,4 +1,5 @@
 import express from 'express';
+import cors from 'cors';
 import mediaRouter from './routes/media-router.js';
 import userRouter from './routes/user-router.js';
 import {logRequest} from './middlewares/logger.js';
@@ -16,6 +17,9 @@ app.set('views', 'src/views');
 app.use(logRequest);
 
 app.use(express.json());
+
+// enable all cors permissions for all routes for clients everywhere in the internet
+app.use(cors());
 
 // public-kansion kaikki sisältö tarjoillaan palvelimen juuri-urlissa
 app.use('/', express.static('public'));
