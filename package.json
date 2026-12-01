@@ -9,8 +9,17 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node src/index.js",
+    "docs": "apidoc -i src/routes/ -o docs/",
     "production": "pm2 start src/index.js --name ucad-example-app",
     "dev": "nodemon src/index.js"
+  },
+  "apidoc": {
+    "title": "Ucad example API docs",
+    "url": "https://ucad.northeurope.cloudapp.azure.com/api",
+    "order": [
+      "Authentication",
+      "User"
+    ]
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -21,6 +30,7 @@
     "prettier": "3.9.10"
   },
   "dependencies": {
+    "apidoc": "^1.2.0",
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",

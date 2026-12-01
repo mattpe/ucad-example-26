@@ -24,13 +24,16 @@ app.use(cors());
 // public-kansion kaikki sisältö tarjoillaan palvelimen juuri-urlissa
 app.use('/', express.static('public'));
 
+// tarjoile apidocin generoima dokumentaatio sivusto /api -juuressa
+app.use('/api', express.static('docs'));
+
 // API "docs" using pug template engine
-app.get('/api', (req, res) => {
-  res.render('index', {
-    title: 'Example REST api',
-    message: 'Dummy /items endpoint API for now.',
-  });
-});
+// app.get('/api', (req, res) => {
+//   res.render('index', {
+//     title: 'Example REST api',
+//     message: 'Dummy /items endpoint API for now.',
+//   });
+// });
 
 // All media resource routes (/api/media endpoints) are handled with media router
 app.use('/api/media', mediaRouter);
