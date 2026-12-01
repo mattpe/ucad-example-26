@@ -27,11 +27,11 @@ userRouter
    *      "password": "examplepass"
    *    }
    *
-   * @apiSuccess {String} message Success message
-   * @apiSuccess {Number} user_id If of the created user.
+   * @apiSuccess (Success 201 Created) {String} message Success message
+   * @apiSuccess (Success 201 Created) {Number} user_id If of the created user.
    *
    * @apiSuccessExample Success-Response:
-   * HTTP/1.1 200 OK
+   * HTTP/1.1 201 Created
    * {
    *   "message": "New user added."
    *   "user_id": 1
